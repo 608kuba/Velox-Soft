@@ -1,9 +1,13 @@
+
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090b">
+    <meta name="description" content="Velox Soft PDF Writer & Viewer. A lightweight PDF editor and viewer for Windows, without unnecessary ads.">
     <title>Velox Soft - PDF Writer & Viewer</title>
+
     <style>
         :root {
             --accent-color: #2563eb;
@@ -21,7 +25,9 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-image: linear-gradient(rgba(9, 9, 11, 0.85), rgba(9, 9, 11, 0.85)), url('https://images.prodia.xyz/a5e84841-fcf9-470a-bb7a-dfbd7878d2b2.png');
+            background-image:
+                linear-gradient(rgba(9, 9, 11, 0.85), rgba(9, 9, 11, 0.85)),
+                url('https://images.prodia.xyz/a5e84841-fcf9-470a-bb7a-dfbd7878d2b2.png');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -36,11 +42,11 @@
         }
 
         .container {
-            max-width: 600px;
+            max-width: 650px;
             width: 100%;
-            background-color: rgba(20, 20, 23, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background-color: rgba(20, 20, 23, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-color);
             border-radius: 24px;
             padding: 40px;
@@ -48,7 +54,39 @@
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
         }
 
-        .icon-wrapper { margin-bottom: 20px; }
+        .language-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .language-select {
+            background: rgba(39, 39, 42, 0.8);
+            color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .language-select:focus {
+            border-color: var(--accent-color);
+        }
+
+        .language-select option {
+            background: #18181b;
+            color: white;
+        }
+
+        .icon-wrapper {
+            margin-bottom: 20px;
+        }
 
         .app-icon {
             font-size: 64px;
@@ -58,9 +96,21 @@
             display: inline-block;
         }
 
-        h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.05em; }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: -0.05em;
+        }
 
-        .studio-name { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.2em; color: #3b82f6; font-weight: 600; margin-bottom: 12px; }
+        .studio-name {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #3b82f6;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
 
         .version {
             display: inline-block;
@@ -74,7 +124,11 @@
             border: 1px solid var(--border-color);
         }
 
-        .tagline { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 32px; }
+        .tagline {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+        }
 
         .download-btn {
             display: inline-block;
@@ -91,37 +145,43 @@
             margin-bottom: 12px;
         }
 
-        .download-btn:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
-
-        /* REVOLUT TLAČÍTKO */
-        .revolut-section {
-            margin-top: 24px;
-            text-align: center;
+        .download-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
         }
-        .revolut-btn {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 10px 24px;
-            background-color: transparent;
-            color: #3b82f6;
-            border: 1px solid #3b82f6;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: 0.2s;
+
+        .file-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
         }
-        .revolut-btn:hover { background-color: rgba(59, 130, 246, 0.1); }
-        .support-text { font-size: 0.85rem; color: var(--text-muted); }
 
-        .file-info { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 32px; }
+        .features {
+            text-align: left;
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+            margin-bottom: 32px;
+        }
 
-        .features { text-align: left; border-top: 1px solid var(--border-color); padding-top: 24px; margin-bottom: 32px; }
+        .features h3 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
 
-        .features h3 { font-size: 1.1rem; margin-bottom: 16px; color: var(--text-main); }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
 
-        .feature-item { display: flex; align-items: center; margin-bottom: 12px; color: var(--text-muted); font-size: 0.95rem; }
-
-        .feature-icon { margin-right: 12px; font-size: 1.2rem; }
+        .feature-icon {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
 
         .alert-box {
             background-color: rgba(234, 179, 8, 0.05);
@@ -134,46 +194,462 @@
             margin-bottom: 24px;
         }
 
-        .alert-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; }
-        .alert-title-icon { margin-right: 8px; }
+        .alert-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .alert-title-icon {
+            margin-right: 8px;
+        }
+
+        .alert-box a {
+            color: #fef08a;
+            text-decoration: underline;
+        }
+
+        .revolut-section {
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .revolut-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 24px;
+            background-color: transparent;
+            color: #3b82f6;
+            border: 1px solid #3b82f6;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .revolut-btn:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+
+        .support-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .bug-report {
+            border-top: 1px solid var(--border-color);
+            margin-top: 28px;
+            padding-top: 24px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .bug-report a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .bug-report a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 24px;
+            color: #71717a;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+                align-items: flex-start;
+            }
+
+            .container {
+                padding: 24px 20px;
+                margin: 10px 0;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .language-bar {
+                justify-content: center;
+            }
+
+            .download-btn {
+                font-size: 1rem;
+                padding: 14px 20px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
-    <div class="container">
-        <div class="icon-wrapper">
-            <div class="app-icon">📄</div>
-        </div>
-        
-        <div class="studio-name">Velox Soft</div>
-        <h1>PDF Writer & Viewer</h1>
-        <div class="version">v1.0.0</div>
-        <p class="tagline">Rychlý a lehký editor pro tvoje PDF dokumenty. Bez zbytečností a reklam.</p>
+<div class="container">
 
-        <a href="https://www.dropbox.com/scl/fi/kv343185izdzvzz19hu9h/PDF-Writer-Viewer-Setup-1.0.0.exe?rlkey=1xy6lo5yywufaxu6ky2b8mc41&st=90q7yrx6&dl=1" class="download-btn">
-            Stáhnout pro Windows
-        </a>
-        <p class="file-info">Formát: .exe | Bezpečné přímé stahování</p>
+    <div class="language-bar">
+        <label for="language-select" data-i18n="languageLabel">
+            Language:
+        </label>
 
-        <div class="features">
-            <h3>Hlavní funkce:</h3>
-            <div class="feature-item"><span class="feature-icon">📝</span> <span><strong>Psaní a tvorba:</strong> Vytvářej nová PDF od čistého listu.</span></div>
-            <div class="feature-item"><span class="feature-icon">👁️</span> <span><strong>Prohlížení:</strong> Čistý a rychlý přehrávač dokumentů.</span></div>
-            <div class="feature-item"><span class="feature-icon">🖼️</span> <span><strong>Vkládání obrázků:</strong> Jednoduché vložení grafiky kamkoliv potřebuješ.</span></div>
-            <div class="feature-item"><span class="feature-icon">🌙</span> <span><strong>True Dark Mode:</strong> Šetrný k tvým očím při noční práci.</span></div>
-        </div>
-
-        <div class="alert-box">
-            <div class="alert-title"><span class="alert-title-icon">⚠️</span> <span>Poznámka k instalaci</span></div>
-            <p>Protože aplikace není digitálně podepsaná, Windows Defender může zobrazit varování (SmartScreen). Stačit kliknout na <strong>„Další informace“</strong> a poté na <strong>„Přesto spustit“</strong>.</p>
-        </div>
-
-        <!-- NOVÁ SEKCE PRO PODPORU -->
-        <div class="revolut-section">
-            <p class="support-text">Vývoj Velox Soft mě stojí spoustu času. Pokud ti aplikace pomáhá, můžeš mě podpořit libovolnou částkou:</p>
-            <a href="https://revolut.me/jakubsss" target="_blank" class="revolut-btn">Podpořit vývoj přes Revolut</a>
-        </div>
+        <select id="language-select" class="language-select">
+            <option value="en">🇬🇧 English</option>
+            <option value="cs">🇨🇿 Čeština</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="pl">🇵🇱 Polski</option>
+            <option value="ru">🇷🇺 Русский</option>
+        </select>
     </div>
+
+    <div class="icon-wrapper">
+        <div class="app-icon">📄</div>
+    </div>
+
+    <div class="studio-name">Velox Soft</div>
+
+    <h1>PDF Writer & Viewer</h1>
+
+    <div class="version">v1.0.0</div>
+
+    <p class="tagline" data-i18n="tagline">
+        A fast and lightweight PDF editor for your documents.
+        No unnecessary features or advertisements.
+    </p>
+
+    <a
+        href="https://www.dropbox.com/scl/fi/kv343185izdzvzz19hu9h/PDF-Writer-Viewer-Setup-1.0.0.exe?rlkey=1xy6lo5yywufaxu6ky2b8mc41&st=90q7yrx6&dl=1"
+        class="download-btn"
+        data-i18n="download"
+    >
+        Download for Windows
+    </a>
+
+    <p class="file-info" data-i18n="fileInfo">
+        Format: .exe | Direct download
+    </p>
+
+    <div class="features">
+
+        <h3 data-i18n="featuresTitle">Main features:</h3>
+
+        <div class="feature-item">
+            <span class="feature-icon">📝</span>
+            <span>
+                <strong data-i18n="feature1Title">Writing & Creation:</strong>
+                <span data-i18n="feature1">
+                    Create new PDF documents from a blank page.
+                </span>
+            </span>
+        </div>
+
+        <div class="feature-item">
+            <span class="feature-icon">👁️</span>
+            <span>
+                <strong data-i18n="feature2Title">Viewing:</strong>
+                <span data-i18n="feature2">
+                    A clean and fast document viewer.
+                </span>
+            </span>
+        </div>
+
+        <div class="feature-item">
+            <span class="feature-icon">🖼️</span>
+            <span>
+                <strong data-i18n="feature3Title">Image insertion:</strong>
+                <span data-i18n="feature3">
+                    Easily insert graphics wherever you need them.
+                </span>
+            </span>
+        </div>
+
+        <div class="feature-item">
+            <span class="feature-icon">🌙</span>
+            <span>
+                <strong data-i18n="feature4Title">True Dark Mode:</strong>
+                <span data-i18n="feature4">
+                    Comfortable for working at night.
+                </span>
+            </span>
+        </div>
+
+    </div>
+
+    <div class="alert-box">
+
+        <div class="alert-title">
+            <span class="alert-title-icon">⚠️</span>
+            <span data-i18n="alertTitle">Installation notice</span>
+        </div>
+
+        <p data-i18n="alertText">
+            Because the application is not digitally signed,
+            Windows Defender SmartScreen may display a warning.
+            If you downloaded the installer from the official Velox Soft
+            website and trust its source, you may select
+            <strong>"More info"</strong> and then
+            <strong>"Run anyway"</strong>.
+        </p>
+
+    </div>
+
+    <div class="revolut-section">
+
+        <p class="support-text" data-i18n="supportText">
+            Developing Velox Soft takes a lot of time.
+            If you find this application useful, you can support
+            its development with any amount.
+        </p>
+
+        <a
+            href="https://revolut.me/jakubsss"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="revolut-btn"
+            data-i18n="supportButton"
+        >
+            Support development via Revolut
+        </a>
+
+    </div>
+
+    <div class="bug-report">
+
+        <p data-i18n="bugText">
+            Found a bug or having a problem?
+            Please report it by email:
+        </p>
+
+        <a
+            href="mailto:jakub.svoboda608@gmail.com?subject=Velox%20Soft%20-%20Bug%20Report"
+        >
+            jakub.svoboda608@gmail.com
+        </a>
+
+    </div>
+
+    <div class="footer">
+        © <span id="year"></span> Velox Soft.
+        <span data-i18n="footerText">All rights reserved.</span>
+    </div>
+
+</div>
+
+<script>
+    const translations = {
+
+        en: {
+            languageLabel: "Language:",
+            tagline: "A fast and lightweight PDF editor for your documents. No unnecessary features or advertisements.",
+            download: "Download for Windows",
+            fileInfo: "Format: .exe | Direct download",
+            featuresTitle: "Main features:",
+            feature1Title: "Writing & Creation:",
+            feature1: " Create new PDF documents from a blank page.",
+            feature2Title: "Viewing:",
+            feature2: " A clean and fast document viewer.",
+            feature3Title: "Image insertion:",
+            feature3: " Easily insert graphics wherever you need them.",
+            feature4Title: "True Dark Mode:",
+            feature4: " Comfortable for working at night.",
+            alertTitle: "Installation notice",
+            alertText: 'Because the application is not digitally signed, Windows Defender SmartScreen may display a warning. If you downloaded the installer from the official Velox Soft website and trust its source, you may select <strong>"More info"</strong> and then <strong>"Run anyway"</strong>.',
+            supportText: "Developing Velox Soft takes a lot of time. If you find this application useful, you can support its development with any amount.",
+            supportButton: "Support development via Revolut",
+            bugText: "Found a bug or having a problem? Please report it by email:",
+            footerText: "All rights reserved."
+        },
+
+        cs: {
+            languageLabel: "Jazyk:",
+            tagline: "Rychlý a lehký editor pro tvoje PDF dokumenty. Bez zbytečností a reklam.",
+            download: "Stáhnout pro Windows",
+            fileInfo: "Formát: .exe | Přímé stahování",
+            featuresTitle: "Hlavní funkce:",
+            feature1Title: "Psaní a tvorba:",
+            feature1: " Vytvářej nová PDF od čistého listu.",
+            feature2Title: "Prohlížení:",
+            feature2: " Čistý a rychlý prohlížeč dokumentů.",
+            feature3Title: "Vkládání obrázků:",
+            feature3: " Jednoduché vložení grafiky kamkoliv potřebuješ.",
+            feature4Title: "True Dark Mode:",
+            feature4: " Pohodlný pro práci v noci.",
+            alertTitle: "Poznámka k instalaci",
+            alertText: 'Protože aplikace není digitálně podepsaná, Windows Defender SmartScreen může zobrazit varování. Pokud jsi instalátor stáhl z oficiálních stránek Velox Soft a důvěřuješ jeho původu, můžeš vybrat <strong>„Další informace“</strong> a poté <strong>„Přesto spustit“</strong>.',
+            supportText: "Vývoj Velox Soft mě stojí spoustu času. Pokud ti aplikace pomáhá, můžeš podpořit její vývoj libovolnou částkou.",
+            supportButton: "Podpořit vývoj přes Revolut",
+            bugText: "Našel jsi chybu nebo máš problém? Nahlas ho prosím e-mailem:",
+            footerText: "Všechna práva vyhrazena."
+        },
+
+        de: {
+            languageLabel: "Sprache:",
+            tagline: "Ein schneller und leichter PDF-Editor für deine Dokumente. Ohne unnötige Funktionen und Werbung.",
+            download: "Für Windows herunterladen",
+            fileInfo: "Format: .exe | Direkter Download",
+            featuresTitle: "Hauptfunktionen:",
+            feature1Title: "Schreiben und Erstellen:",
+            feature1: " Erstelle neue PDF-Dokumente von einer leeren Seite.",
+            feature2Title: "Anzeigen:",
+            feature2: " Ein übersichtlicher und schneller Dokumentenbetrachter.",
+            feature3Title: "Bilder einfügen:",
+            feature3: " Füge Grafiken einfach an beliebiger Stelle ein.",
+            feature4Title: "True Dark Mode:",
+            feature4: " Angenehm für die Arbeit bei Nacht.",
+            alertTitle: "Installationshinweis",
+            alertText: 'Da die Anwendung nicht digital signiert ist, kann Windows Defender SmartScreen eine Warnung anzeigen. Wenn du den Installer von der offiziellen Velox-Soft-Website heruntergeladen hast und der Quelle vertraust, kannst du <strong>„Weitere Informationen“</strong> und anschließend <strong>„Trotzdem ausführen“</strong> auswählen.',
+            supportText: "Die Entwicklung von Velox Soft kostet viel Zeit. Wenn dir diese Anwendung gefällt, kannst du die Entwicklung mit einem beliebigen Betrag unterstützen.",
+            supportButton: "Entwicklung über Revolut unterstützen",
+            bugText: "Einen Fehler gefunden oder ein Problem? Bitte melde es per E-Mail:",
+            footerText: "Alle Rechte vorbehalten."
+        },
+
+        es: {
+            languageLabel: "Idioma:",
+            tagline: "Un editor PDF rápido y ligero para tus documentos. Sin funciones innecesarias ni publicidad.",
+            download: "Descargar para Windows",
+            fileInfo: "Formato: .exe | Descarga directa",
+            featuresTitle: "Funciones principales:",
+            feature1Title: "Escritura y creación:",
+            feature1: " Crea nuevos documentos PDF desde una página en blanco.",
+            feature2Title: "Visualización:",
+            feature2: " Un visor de documentos limpio y rápido.",
+            feature3Title: "Inserción de imágenes:",
+            feature3: " Inserta gráficos fácilmente donde los necesites.",
+            feature4Title: "True Dark Mode:",
+            feature4: " Cómodo para trabajar por la noche.",
+            alertTitle: "Aviso de instalación",
+            alertText: 'Como la aplicación no está firmada digitalmente, Windows Defender SmartScreen puede mostrar una advertencia. Si has descargado el instalador desde el sitio web oficial de Velox Soft y confías en su origen, puedes seleccionar <strong>«Más información»</strong> y después <strong>«Ejecutar de todas formas»</strong>.',
+            supportText: "Desarrollar Velox Soft requiere mucho tiempo. Si esta aplicación te resulta útil, puedes apoyar su desarrollo con cualquier cantidad.",
+            supportButton: "Apoyar el desarrollo mediante Revolut",
+            bugText: "¿Has encontrado un error o tienes algún problema? Repórtalo por correo electrónico:",
+            footerText: "Todos los derechos reservados."
+        },
+
+        fr: {
+            languageLabel: "Langue :",
+            tagline: "Un éditeur PDF rapide et léger pour vos documents. Sans fonctionnalités inutiles ni publicités.",
+            download: "Télécharger pour Windows",
+            fileInfo: "Format : .exe | Téléchargement direct",
+            featuresTitle: "Fonctionnalités principales :",
+            feature1Title: "Écriture et création :",
+            feature1: " Créez de nouveaux documents PDF à partir d'une page vierge.",
+            feature2Title: "Visualisation :",
+            feature2: " Un lecteur de documents simple et rapide.",
+            feature3Title: "Insertion d'images :",
+            feature3: " Insérez facilement des graphiques où vous le souhaitez.",
+            feature4Title: "True Dark Mode :",
+            feature4: " Confortable pour travailler la nuit.",
+            alertTitle: "Avis d'installation",
+            alertText: 'Comme l’application n’est pas signée numériquement, Windows Defender SmartScreen peut afficher un avertissement. Si vous avez téléchargé le programme depuis le site officiel de Velox Soft et que vous faites confiance à sa source, vous pouvez sélectionner <strong>« Informations complémentaires »</strong>, puis <strong>« Exécuter quand même »</strong>.',
+            supportText: "Le développement de Velox Soft demande beaucoup de temps. Si cette application vous est utile, vous pouvez soutenir son développement avec le montant de votre choix.",
+            supportButton: "Soutenir le développement via Revolut",
+            bugText: "Vous avez trouvé un bug ou rencontrez un problème ? Signalez-le par e-mail :",
+            footerText: "Tous droits réservés."
+        },
+
+        pl: {
+            languageLabel: "Język:",
+            tagline: "Szybki i lekki edytor PDF do Twoich dokumentów. Bez zbędnych funkcji i reklam.",
+            download: "Pobierz dla Windows",
+            fileInfo: "Format: .exe | Bezpośrednie pobieranie",
+            featuresTitle: "Główne funkcje:",
+            feature1Title: "Pisanie i tworzenie:",
+            feature1: " Twórz nowe dokumenty PDF od pustej strony.",
+            feature2Title: "Przeglądanie:",
+            feature2: " Prosta i szybka przeglądarka dokumentów.",
+            feature3Title: "Wstawianie obrazów:",
+            feature3: " Łatwo wstawiaj grafikę w dowolnym miejscu.",
+            feature4Title: "True Dark Mode:",
+            feature4: " Wygodny podczas pracy w nocy.",
+            alertTitle: "Informacja dotycząca instalacji",
+            alertText: 'Ponieważ aplikacja nie jest podpisana cyfrowo, Windows Defender SmartScreen może wyświetlić ostrzeżenie. Jeśli pobrałeś instalator z oficjalnej strony Velox Soft i ufasz jego źródłu, możesz wybrać <strong>„Więcej informacji”</strong>, a następnie <strong>„Uruchom mimo to”</strong>.',
+            supportText: "Rozwój Velox Soft wymaga dużo czasu. Jeśli aplikacja jest dla Ciebie przydatna, możesz wesprzeć jej rozwój dowolną kwotą.",
+            supportButton: "Wesprzyj rozwój przez Revolut",
+            bugText: "Znalazłeś błąd lub masz problem? Zgłoś go przez e-mail:",
+            footerText: "Wszelkie prawa zastrzeżone."
+        },
+
+        ru: {
+            languageLabel: "Язык:",
+            tagline: "Быстрый и лёгкий PDF-редактор для ваших документов. Без лишних функций и рекламы.",
+            download: "Скачать для Windows",
+            fileInfo: "Формат: .exe | Прямая загрузка",
+            featuresTitle: "Основные функции:",
+            feature1Title: "Написание и создание:",
+            feature1: " Создавайте новые PDF-документы с чистого листа.",
+            feature2Title: "Просмотр:",
+            feature2: " Простой и быстрый просмотрщик документов.",
+            feature3Title: "Вставка изображений:",
+            feature3: " Легко добавляйте изображения в нужные места.",
+            feature4Title: "True Dark Mode:",
+            feature4: " Удобно для работы в ночное время.",
+            alertTitle: "Примечание по установке",
+            alertText: 'Поскольку приложение не имеет цифровой подписи, Windows Defender SmartScreen может показать предупреждение. Если вы скачали установщик с официального сайта Velox Soft и доверяете его источнику, можно выбрать <strong>«Подробнее»</strong>, а затем <strong>«Выполнить в любом случае»</strong>.',
+            supportText: "Разработка Velox Soft требует много времени. Если приложение оказалось полезным, вы можете поддержать его разработку любой суммой.",
+            supportButton: "Поддержать разработку через Revolut",
+            bugText: "Нашли ошибку или столкнулись с проблемой? Сообщите об этом по электронной почте:",
+            footerText: "Все права защищены."
+        }
+    };
+
+    const languageSelect = document.getElementById("language-select");
+
+    function setLanguage(language) {
+        const selected = translations[language] ? language : "en";
+        const dictionary = translations[selected];
+
+        document.documentElement.lang = selected;
+
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+            const key = element.dataset.i18n;
+
+            if (dictionary[key] !== undefined) {
+                element.innerHTML = dictionary[key];
+            }
+        });
+
+        languageSelect.value = selected;
+
+        try {
+            localStorage.setItem("velox-language", selected);
+        } catch (error) {
+            console.warn("Language preference could not be saved.");
+        }
+    }
+
+    languageSelect.addEventListener("change", event => {
+        setLanguage(event.target.value);
+    });
+
+    let savedLanguage = "en";
+
+    try {
+        const storedLanguage = localStorage.getItem("velox-language");
+
+        if (storedLanguage && translations[storedLanguage]) {
+            savedLanguage = storedLanguage;
+        }
+    } catch (error) {
+        console.warn("Language preference could not be loaded.");
+    }
+
+    setLanguage(savedLanguage);
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
 
 </body>
 </html>
