@@ -1,306 +1,119 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d18">
-
-    <title>Velox Soft | PC Applications</title>
-    <meta name="description" content="Practical Windows applications developed by Velox Soft.">
-
+    <title>PC Applications | Velox Soft</title>
     <link rel="icon" type="image/png" href="../logo.png">
     <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
 </head>
-
 <body>
 
 <header>
-    <div class="container navbar">
-
-        <a href="../index.html" class="brand">
-            <img src="../logo.png" alt="Velox Soft logo" class="brand-logo">
-            <span>Velox Soft</span>
+    <div class="container nav">
+        <a class="logo" href="/">
+            <img src="../logo.png" alt="Velox Soft">
+            Velox Soft
         </a>
 
-        <nav aria-label="Main navigation">
-            <a href="../index.html" data-i18n="nav_home">Home</a>
-            <a href="index.html" class="active" data-i18n="nav_pc">PC Apps</a>
-            <a href="../android-apps/index.html" data-i18n="nav_android">Android Apps</a>
+        <nav class="nav-links">
+            <a href="/" data-i18n="home">Domů</a>
+            <a href="/pc-apps/" class="active" data-i18n="pc">PC aplikace</a>
+            <a href="/android-apps/" data-i18n="android">Android aplikace</a>
         </nav>
 
-        <select class="language-select" id="languageSelect" aria-label="Select language">
-            <option value="en">🇬🇧 English</option>
-            <option value="cs">🇨🇿 Čeština</option>
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="es">🇪🇸 Español</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="pl">🇵🇱 Polski</option>
-            <option value="pt">🇵🇹 Português</option>
-            <option value="sk">🇸🇰 Slovenčina</option>
+        <select id="language" class="language-select" aria-label="Language">
+            <option value="cs">CZ</option>
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+            <option value="pl">PL</option>
+            <option value="pt">PT</option>
+            <option value="sk">SK</option>
         </select>
-
     </div>
 </header>
 
 <main>
-
     <section class="hero">
         <div class="container">
-
-            <div class="eyebrow" data-i18n="pc_badge">
-                Windows software
-            </div>
-
-            <h1>
-                <span data-i18n="pc_hero_1">Software for</span>
-                <span class="gradient-text" data-i18n="pc_hero_2">PC and Windows.</span>
-            </h1>
-
-            <p data-i18n="pc_hero_description">
-                Practical desktop applications designed to make everyday work easier, more organized and more efficient.
+            <span class="eyebrow" data-i18n="pcEyebrow">WINDOWS SOFTWARE</span>
+            <h1 data-i18n="pcHeading">PC aplikace</h1>
+            <p data-i18n="pcDescription">
+                Software pro počítače a notebooky.
             </p>
-
-            <div class="hero-actions">
-                <a href="#products" class="button button-primary" data-i18n="explore_products">
-                    Explore applications ↓
-                </a>
-
-                <a href="mailto:jakub.svoboda608@gmail.com?subject=Velox%20Soft%20-%20Contact"
-                   class="button button-secondary" data-i18n="contact_button">
-                    Contact
-                </a>
-            </div>
-
         </div>
     </section>
 
-    <section id="products">
+    <section class="section">
         <div class="container">
-
-            <div class="section-heading">
-                <div class="category-label" data-i18n="products_label">
-                    Our software
-                </div>
-
-                <h2 data-i18n="pc_products_title">PC Applications</h2>
-
-                <p data-i18n="pc_products_description">
-                    Practical Windows applications developed by Velox Soft.
-                </p>
-            </div>
-
-            <!-- DOCUMENTS -->
-
-            <div class="section-heading">
-                <div class="category-label" data-i18n="documents_label">
-                    Category 01
-                </div>
-
-                <h2 data-i18n="documents_title">Documents & Productivity</h2>
-
-                <p data-i18n="documents_description">
-                    Simple tools for creating, viewing and working with documents.
-                </p>
-            </div>
-
             <div class="product-grid">
 
                 <article class="product-card">
-
                     <div class="product-icon">📄</div>
-
-                    <div class="product-version">
-                        VERSION 1.0.0
-                    </div>
-
+                    <div class="product-meta">DOCUMENTS & PRODUCTIVITY</div>
                     <h3>PDF Writer & Viewer</h3>
-
-                    <p class="product-description" data-i18n="pdf_description">
-                        A lightweight PDF application for creating and viewing documents without unnecessary features or advertisements.
+                    <p data-i18n="pdfDescription">
+                        Aplikace pro práci s dokumenty PDF.
                     </p>
-
-                    <ul class="feature-list">
-                        <li data-i18n="pdf_feature_1">Create and write PDF documents</li>
-                        <li data-i18n="pdf_feature_2">View PDF files</li>
-                        <li data-i18n="pdf_feature_3">Insert images into documents</li>
-                        <li data-i18n="pdf_feature_4">True dark mode</li>
-                    </ul>
 
                     <a
                         href="https://www.dropbox.com/scl/fi/kv343185izdzvzz19hu9h/PDF-Writer-Viewer-Setup-1.0.0.exe?rlkey=1xy6lo5yywufaxu6ky2b8mc41&st=90q7yrx6&dl=1"
-                        class="button button-primary"
-                        data-i18n="pdf_download"
-                    >
-                        ↓ Download PDF Writer & Viewer
+                        class="card-action"
+                        target="_blank"
+                        rel="noopener"
+                        data-i18n="download">
+                        Stáhnout
                     </a>
-
-                    <p class="product-note" data-i18n="pdf_note">
-                        Windows · Version 1.0.0
-                    </p>
-
                 </article>
 
-            </div>
-
-            <div class="security-notice">
-                <h4 data-i18n="security_title">⚠ Windows SmartScreen notice</h4>
-
-                <p data-i18n="security_description">
-                    This application is not digitally signed, so Windows SmartScreen may display a warning. An unsigned application cannot be verified through its publisher certificate. Only consider running the installer if you downloaded it from the official Velox Soft link and trust its source. Do not ignore security warnings if you are unsure.
-                </p>
-            </div>
-
-            <!-- BUSINESS SOFTWARE -->
-
-            <div class="section-heading" style="margin-top: 75px;">
-                <div class="category-label" data-i18n="business_label">
-                    Category 02
-                </div>
-
-                <h2 data-i18n="business_title">Business & Management</h2>
-
-                <p data-i18n="business_description">
-                    Tools to help organize services, inventory, projects and financial records.
-                </p>
-            </div>
-
-            <div class="product-grid">
-
                 <article class="product-card">
-
                     <div class="product-icon">📊</div>
-
-                    <div class="product-version">
-                        VERSION 1.0.0
-                    </div>
-
+                    <div class="product-meta">BUSINESS & MANAGEMENT</div>
                     <h3>VeloxSoft Accounting Manager</h3>
-
-                    <p class="product-description" data-i18n="accounting_description">
-                        A practical management application for organizing service jobs, inventory, PC builds and basic financial records.
+                    <p data-i18n="accountingDescription">
+                        Nástroj pro správu účetnictví a podnikových financí.
                     </p>
-
-                    <ul class="feature-list">
-                        <li data-i18n="accounting_feature_1">Dashboard and business overview</li>
-                        <li data-i18n="accounting_feature_2">Service jobs and customer records</li>
-                        <li data-i18n="accounting_feature_3">Inventory and stock management</li>
-                        <li data-i18n="accounting_feature_4">PC build management</li>
-                        <li data-i18n="accounting_feature_5">Income and expense overview</li>
-                        <li data-i18n="accounting_feature_6">JSON backup and restore</li>
-                    </ul>
 
                     <a
                         href="https://github.com/608kuba/Velox-Soft/releases/download/1.0.0/Ucetni.Program.VS.zip"
-                        class="button button-primary"
-                        data-i18n="accounting_download"
-                    >
-                        ↓ Download Accounting Manager
+                        class="card-action"
+                        target="_blank"
+                        rel="noopener"
+                        data-i18n="download">
+                        Stáhnout
                     </a>
-
-                    <p class="product-note" data-i18n="accounting_note">
-                        Windows · ZIP package · Version 1.0.0
-                    </p>
-
                 </article>
 
             </div>
 
-            <div class="disclaimer" data-i18n="accounting_disclaimer">
-                <strong>Important:</strong> VeloxSoft Accounting Manager is an independent business and record-management tool. It is not certified statutory accounting software and does not replace professional accounting software or an accountant. Always verify financial figures and legal or tax reporting independently.
-            </div>
-
+            <p class="note">
+                Velox Soft software is provided as is.
+            </p>
         </div>
     </section>
-
-    <!-- SUPPORT -->
-
-    <section id="support">
-        <div class="container">
-
-            <div class="support-card">
-
-                <div>
-                    <h2 data-i18n="support_title">Support independent development</h2>
-
-                    <p data-i18n="support_description">
-                        Velox Soft is independently developed. Your support helps maintain existing applications and fund future improvements.
-                    </p>
-                </div>
-
-                <a
-                    href="https://revolut.me/jakubsss"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="button button-primary"
-                    data-i18n="support_button"
-                >
-                    ♥ Support via Revolut
-                </a>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-
-    <section id="contact">
-        <div class="container">
-
-            <div class="section-heading">
-                <div class="category-label" data-i18n="contact_label">
-                    Get in touch
-                </div>
-
-                <h2 data-i18n="contact_title">Contact & Bug reports</h2>
-
-                <p data-i18n="contact_description">
-                    Found a bug or have an idea for improvement? Get in touch by email.
-                </p>
-            </div>
-
-            <div class="contact-card">
-
-                <div>
-                    <h3 data-i18n="contact_email_title">Email support</h3>
-
-                    <p data-i18n="contact_email_description">
-                        For bug reports, suggestions and general inquiries.
-                    </p>
-                </div>
-
-                <a
-                    href="mailto:jakub.svoboda608@gmail.com?subject=Velox%20Soft%20-%20Bug%20Report"
-                    class="email-link"
-                >
-                    jakub.svoboda608@gmail.com
-                </a>
-
-            </div>
-
-        </div>
-    </section>
-
 </main>
 
 <footer>
-    <div class="container footer-content">
-
-        <div>
-            <span class="footer-brand">Velox Soft</span>
-            <span data-i18n="footer_tagline"> · Independent software development</span>
-        </div>
-
-        <div>
-            © <span id="year"></span> Velox Soft.
-            <span data-i18n="footer_rights">All rights reserved.</span>
-        </div>
-
+    <div class="container">
+        <span data-i18n="footer">
+            © 2026 Velox Soft. Všechna práva vyhrazena.
+        </span>
+        <p style="margin-top: 12px;">
+            <a href="mailto:jakub.svoboda608@gmail.com?subject=Velox%20Soft%20-%20Bug%20Report">
+                Contact / Bug Report
+            </a>
+            ·
+            <a href="https://revolut.me/jakubsss" target="_blank" rel="noopener">
+                Support Velox Soft
+            </a>
+        </p>
     </div>
 </footer>
-
-<script src="../script.js"></script>
 
 </body>
 </html>
