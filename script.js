@@ -9,7 +9,7 @@ const translations = {
         chooseTitle: "Prozkoumejte naše aplikace",
         chooseText: "Vyberte platformu, pro kterou hledáte software.",
         pcTitle: "PC aplikace",
-        pcText: "Software pro počítače s Windows.",
+        pcText: "Software pro počítače a notebooky.",
         androidTitle: "Android aplikace",
         androidText: "Aplikace pro telefony a tablety s Androidem.",
         open: "Zobrazit aplikace",
@@ -193,7 +193,7 @@ const translations = {
     }
 };
 
-function setLanguage(language) {
+function applyTranslations(language) {
     const selected = translations[language] || translations.en;
 
     document.documentElement.lang = language;
@@ -211,14 +211,198 @@ function setLanguage(language) {
     if (selector) selector.value = language;
 }
 
+function setLanguage(language, animate = false) {
+    if (!animate) {
+        applyTranslations(language);
+        return;
+    }
+
+    document.body.classList.add("vx-lang-switching");
+    setTimeout(() => {
+        applyTranslations(language);
+        requestAnimationFrame(() => {
+            document.body.classList.remove("vx-lang-switching");
+        });
+    }, 130);
+}
+
+function initSectionTransitions() {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const revealTargets = document.querySelectorAll(
+        ".hero .eyebrow, .hero h1, .hero p, .section-heading, .choice-card, .product-card, .note"
+    );
+
+    revealTargets.forEach((el, index) => {
+        el.classList.add("vx-reveal");
+        el.style.setProperty("--reveal-delay", `${Math.min(index * 65, 420)}ms`);
+    });
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            revealTargets.forEach(el => el.classList.add("is-visible"));
+        });
+    });
+
+    if (reducedMotion) return;
+
+    const veil = document.createElement("div");
+    veil.className = "vx-page-veil";
+    veil.setAttribute("aria-hidden", "true");
+    document.body.appendChild(veil);
+
+    window.addEventListener("pageshow", () => {
+        document.body.classList.remove("vx-leaving");
+        veil.classList.remove("is-active");
+    });
+
+    document.addEventListener("click", event => {
+        const link = event.target.closest("a[href]");
+        if (!link) return;
+
+        if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            link.target === "_blank" ||
+            link.hasAttribute("download")
+        ) {
+            return;
+        }
+
+        const rawHref = link.getAttribute("href");
+        if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) {
+            return;
+        }
+
+        const destination = new URL(link.href, window.location.href);
+        if (destination.origin !== window.location.origin) return;
+
+        if (destination.pathname === window.location.pathname && destination.search === window.location.search) {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
+
+        event.preventDefault();
+        document.body.classList.add("vx-leaving");
+        veil.classList.add("is-active");
+
+        setTimeout(() => {
+            window.location.href = destination.href;
+        }, 240);
+    });
+}
+
+function initLiquidGlassCards() {
+    const cards = document.querySelectorAll(".product-card, .choice-card");
+    cards.forEach(card => {
+        card.addEventListener("pointermove", event => {
+            const rect = card.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width) * 100;
+            const y = ((event.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty("--gx", `${x.toFixed(1)}%`);
+            card.style.setProperty("--gy", `${y.toFixed(1)}%`);
+        }, { passive: true });
+    });
+}
+
+function initCustomCursor() {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!finePointer.matches || reducedMotion.matches) return;
+
+    const ring = document.createElement("div");
+    const dot = document.createElement("div");
+    ring.className = "vx-cursor-ring";
+    dot.className = "vx-cursor-dot";
+    ring.setAttribute("aria-hidden", "true");
+    dot.setAttribute("aria-hidden", "true");
+
+    document.body.append(ring, dot);
+    document.body.classList.add("vx-custom-cursor");
+
+    let targetX = -100;
+    let targetY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let visible = false;
+
+    const interactiveSelector = "a, button, select, .card-action, .logo, [role='button']";
+
+    const setCursorVisible = show => {
+        visible = show;
+        ring.style.opacity = show ? "1" : "0";
+        dot.style.opacity = show ? "1" : "0";
+    };
+
+    window.addEventListener("pointermove", event => {
+        if (event.pointerType && event.pointerType !== "mouse") {
+            setCursorVisible(false);
+            return;
+        }
+
+        targetX = event.clientX;
+        targetY = event.clientY;
+        dot.style.left = `${targetX}px`;
+        dot.style.top = `${targetY}px`;
+
+        if (!visible) {
+            ringX = targetX;
+            ringY = targetY;
+            setCursorVisible(true);
+        }
+
+        const isInteractive = Boolean(event.target && event.target.closest(interactiveSelector));
+        ring.classList.toggle("is-hover", isInteractive);
+        dot.classList.toggle("is-hover", isInteractive);
+    }, { passive: true });
+
+    window.addEventListener("pointerdown", () => {
+        ring.classList.add("is-pressed");
+        dot.classList.add("is-pressed");
+    }, { passive: true });
+
+    window.addEventListener("pointerup", () => {
+        ring.classList.remove("is-pressed");
+        dot.classList.remove("is-pressed");
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", () => setCursorVisible(false));
+    window.addEventListener("blur", () => setCursorVisible(false));
+
+    window.addEventListener("keydown", event => {
+        if (event.key === "Tab") {
+            setCursorVisible(false);
+        }
+    });
+
+    function tick() {
+        ringX += (targetX - ringX) * 0.18;
+        ringY += (targetY - ringY) * 0.18;
+        ring.style.left = `${ringX}px`;
+        ring.style.top = `${ringY}px`;
+        requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const savedLanguage = localStorage.getItem("velox-language") || "cs";
-    setLanguage(savedLanguage);
+    setLanguage(savedLanguage, false);
 
     const selector = document.getElementById("language");
     if (selector) {
         selector.addEventListener("change", event => {
-            setLanguage(event.target.value);
+            setLanguage(event.target.value, true);
         });
     }
+
+    initSectionTransitions();
+    initLiquidGlassCards();
+    initCustomCursor();
 });
