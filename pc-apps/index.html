@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <title>PC Applications | Velox Soft</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <a class="logo" href="/">
+            <img src="../logo.png" alt="Velox Soft">
+            Velox Soft
+        </a>
+
+        <nav class="nav-links">
+            <a href="/" data-i18n="home">Domů</a>
+            <a href="/pc-apps/" class="active" data-i18n="pc">PC aplikace</a>
+            <a href="/android-apps/" data-i18n="android">Android aplikace</a>
+        </nav>
+
+        <select id="language" class="language-select" aria-label="Language">
+            <option value="cs">CZ</option>
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+            <option value="pl">PL</option>
+            <option value="pt">PT</option>
+            <option value="sk">SK</option>
+        </select>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <span class="eyebrow" data-i18n="pcEyebrow">WINDOWS SOFTWARE</span>
+            <h1 data-i18n="pcHeading">PC aplikace</h1>
+            <p data-i18n="pcDescription">Software pro počítače a notebooky.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="product-grid">
+
+                <article class="product-card">
+                    <div class="product-icon">📄</div>
+                    <div class="product-meta">DOCUMENTS & PRODUCTIVITY</div>
+                    <h3>PDF Writer & Viewer</h3>
+                    <p data-i18n="pdfDescription">
+                        Aplikace pro práci s dokumenty PDF.
+                    </p>
+
+                    <!-- Nahraď # skutečným odkazem na aplikaci. -->
+                    <a href="#" class="card-action disabled" aria-disabled="true"
+                       data-i18n="details">
+                        Více informací
+                    </a>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-icon">📊</div>
+                    <div class="product-meta">BUSINESS & MANAGEMENT</div>
+                    <h3>VeloxSoft Accounting Manager</h3>
+                    <p data-i18n="accountingDescription">
+                        Nástroj pro správu účetnictví a podnikových financí.
+                    </p>
+
+                    <!-- Nahraď # skutečným odkazem na aplikaci. -->
+                    <a href="#" class="card-action disabled" aria-disabled="true"
+                       data-i18n="details">
+                        Více informací
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <span data-i18n="footer">© 2026 Velox Soft. Všechna práva vyhrazena.</span>
+    </div>
+</footer>
+
+</body>
+</html>
