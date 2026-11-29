@@ -4,26 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d18">
-    <title>Android Applications | Velox Soft</title>
-    <link rel="icon" type="image/png" href="../logo.png">
-    <link rel="stylesheet" href="../style.css">
-    <script src="../script.js" defer></script>
+    <title>Velox Soft | Home</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
 <header>
     <div class="container nav">
         <a class="logo" href="/">
-            <img src="../logo.png" alt="Velox Soft">
+            <img src="logo.png" alt="Velox Soft">
             Velox Soft
         </a>
 
         <nav class="nav-links">
-            <a href="/" data-i18n="home">Domů</a>
+            <a href="/" class="active" data-i18n="home">Domů</a>
             <a href="/pc-apps/" data-i18n="pc">PC aplikace</a>
-            <a href="/android-apps/" class="active" data-i18n="android">
-                Android aplikace
-            </a>
+            <a href="/android-apps/" data-i18n="android">Android aplikace</a>
         </nav>
 
         <select id="language" class="language-select" aria-label="Language">
@@ -42,65 +40,45 @@
 <main>
     <section class="hero">
         <div class="container">
-            <span class="eyebrow" data-i18n="androidEyebrow">ANDROID SOFTWARE</span>
-            <h1 data-i18n="androidHeading">Android aplikace</h1>
-            <p data-i18n="androidDescription">
-                Aplikace vytvořené pro zařízení s Androidem.
+            <span class="eyebrow" data-i18n="homeEyebrow">SOFTWARE & TECHNOLOGY</span>
+
+            <h1 data-i18n="homeTitle">
+                Software, který <span class="gradient">dává smysl.</span>
+            </h1>
+
+            <p data-i18n="homeText">
+                Objevte aplikace Velox Soft vytvořené s důrazem na jednoduchost,
+                funkčnost a moderní technologie.
             </p>
         </div>
     </section>
 
     <section class="section">
         <div class="container">
-
             <div class="section-heading">
-                <small>01 / ANDROID APPLICATIONS</small>
-                <h2 data-i18n="transportHeading">Transportation</h2>
-                <p data-i18n="transportDescription">
-                    Aplikace pro veřejnou dopravu, jízdní řády a cestování.
-                </p>
+                <h2 data-i18n="chooseTitle">Prozkoumejte naše aplikace</h2>
+                <p data-i18n="chooseText">Vyberte platformu, pro kterou hledáte software.</p>
             </div>
 
-            <div class="product-grid">
-
-                <article class="product-card">
-                    <div class="product-icon">🚆</div>
-                    <div class="product-meta">ANDROID APPLICATION</div>
-                    <h3>VS Timetables</h3>
-                    <p data-i18n="timetablesDescription">
-                        Android aplikace pro jízdní řády.
-                    </p>
-
-                    <a
-                        href="https://raw.githubusercontent.com/608kuba/vs-timetables/main/VS-Timetables.apk"
-                        class="card-action"
-                        download="VS-Timetables.apk"
-                        target="_blank"
-                        rel="noopener"
-                        data-i18n="download">
-                        Stáhnout
+            <div class="choice-grid">
+                <article class="choice-card">
+                    <div class="product-icon">🖥️</div>
+                    <h3 data-i18n="pcTitle">PC aplikace</h3>
+                    <p data-i18n="pcText">Software pro počítače s Windows.</p>
+                    <a href="/pc-apps/" class="card-action" data-i18n="open">
+                        Zobrazit aplikace
                     </a>
                 </article>
 
-                <article class="product-card">
-                    <div class="product-icon">🗺️</div>
-                    <div class="product-meta">ANDROID APPLICATION</div>
-                    <h3>VS Maps</h3>
-                    <p>
-                        Navigation and mapping application.
-                    </p>
-
-                    <span class="card-action disabled" data-i18n="soon">
-                        Připravujeme
-                    </span>
+                <article class="choice-card">
+                    <div class="product-icon">📱</div>
+                    <h3 data-i18n="androidTitle">Android aplikace</h3>
+                    <p data-i18n="androidText">Aplikace pro telefony a tablety s Androidem.</p>
+                    <a href="/android-apps/" class="card-action" data-i18n="open">
+                        Zobrazit aplikace
+                    </a>
                 </article>
-
             </div>
-
-            <p class="note" data-i18n="note">
-                Aplikace jsou poskytovány tak, jak jsou. Dostupnost aktualizací se může lišit.
-            </p>
-
         </div>
     </section>
 </main>
