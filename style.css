@@ -1,12 +1,51 @@
 :root {
     --bg: #080d18;
-    --panel: rgba(18, 29, 49, .78);
-    --panel-hover: rgba(29, 47, 76, .9);
-    --border: rgba(130, 165, 220, .16);
+    --panel: rgba(18, 29, 49, .62);
+    --panel-hover: rgba(29, 47, 76, .78);
+    --border: rgba(145, 180, 235, .18);
+    --glass-shine: rgba(255, 255, 255, .28);
     --text: #edf3ff;
     --muted: #9aaac3;
     --blue: #5798ff;
     --blue-light: #83b4ff;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: vxPageOut 280ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+::view-transition-new(root) {
+    animation: vxPageIn 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes vxPageOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.985);
+        filter: blur(8px);
+    }
+}
+
+@keyframes vxPageIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+    }
 }
 
 * {
@@ -22,12 +61,80 @@ html {
 body {
     min-height: 100vh;
     background:
-        radial-gradient(ellipse at 15% 0%, rgba(35, 91, 170, .22), transparent 40%),
-        radial-gradient(ellipse at 90% 30%, rgba(29, 65, 125, .15), transparent 40%),
+        radial-gradient(ellipse at 15% 0%, rgba(35, 91, 170, .25), transparent 42%),
+        radial-gradient(ellipse at 90% 30%, rgba(29, 65, 125, .18), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(87, 152, 255, .08), transparent 50%),
         var(--bg);
     color: var(--text);
     font-family: Inter, "Segoe UI", Arial, sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Liquid glass přechodová clona mezi stránkami */
+.vx-page-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(87, 152, 255, .16), rgba(8, 13, 24, .78) 65%),
+        rgba(8, 13, 24, .55);
+    backdrop-filter: blur(0px) saturate(140%);
+    -webkit-backdrop-filter: blur(0px) saturate(140%);
+    transition:
+        opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-backdrop-filter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vx-page-veil.is-active {
+    opacity: 1;
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+}
+
+/* Animace hlavního obsahu při vstupu a odchodu ze stránky */
+main {
+    transition:
+        opacity 260ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 260ms cubic-bezier(0.4, 0, 0.2, 1),
+        filter 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.vx-leaving main {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+    filter: blur(8px);
+}
+
+/* Kaskádové odhalování sekcí a karet */
+.vx-reveal {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    filter: blur(6px);
+    transition:
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.vx-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+}
+
+/* Jemné prolnutí textu při přepnutí jazyka */
+[data-i18n] {
+    transition: opacity 150ms ease, transform 150ms ease;
+}
+
+body.vx-lang-switching [data-i18n] {
+    opacity: 0;
+    transform: translateY(3px);
 }
 
 a {
@@ -40,13 +147,18 @@ a {
     margin: auto;
 }
 
+/* Liquid glass hlavička */
 header {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: rgba(8, 13, 24, .82);
-    backdrop-filter: blur(18px);
+    z-index: 20;
+    background: rgba(8, 13, 24, .64);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
     border-bottom: 1px solid var(--border);
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, .28),
+        inset 0 -1px 0 rgba(255, 255, 255, .06);
 }
 
 .nav {
@@ -64,6 +176,12 @@ header {
     font-size: 21px;
     font-weight: 750;
     letter-spacing: -.5px;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+}
+
+.logo:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 14px rgba(87, 152, 255, .35));
 }
 
 .logo img {
@@ -81,28 +199,81 @@ header {
 }
 
 .nav-links a {
+    position: relative;
+    overflow: hidden;
     padding: 9px 15px;
     color: var(--muted);
+    background: rgba(255, 255, 255, .02);
     border: 1px solid transparent;
     border-radius: 12px;
     font-size: 14px;
-    transition: .2s;
+    transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 200ms ease,
+        background 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, .2) 50%, transparent 80%);
+    transform: translateX(-135%);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--text);
-    background: rgba(87, 152, 255, .12);
-    border-color: var(--border);
+    background: rgba(87, 152, 255, .16);
+    border-color: rgba(131, 180, 255, .32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+
+.nav-links a:hover {
+    transform: scale(1.06) translateY(-1px);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, .28),
+        0 0 18px rgba(87, 152, 255, .22),
+        inset 0 1px 0 rgba(255, 255, 255, .32);
+}
+
+.nav-links a:hover::after {
+    transform: translateX(135%);
+}
+
+.nav-links a:active {
+    transform: scale(0.97);
 }
 
 .language-select {
     color: var(--text);
-    background: #111d31;
+    background: rgba(17, 29, 49, .72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 9px;
+    padding: 9px 11px;
     outline: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+    transition:
+        transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        background 200ms ease;
+}
+
+.language-select:hover {
+    transform: scale(1.05);
+    background: rgba(24, 40, 68, .86);
+    border-color: rgba(131, 180, 255, .42);
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, .26),
+        0 0 14px rgba(87, 152, 255, .2),
+        inset 0 1px 0 rgba(255, 255, 255, .24);
 }
 
 .hero {
@@ -113,14 +284,25 @@ header {
 .eyebrow {
     display: inline-block;
     color: var(--blue-light);
-    background: rgba(87, 152, 255, .1);
-    border: 1px solid var(--border);
+    background: rgba(87, 152, 255, .12);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(131, 180, 255, .26);
     border-radius: 30px;
     padding: 7px 15px;
     margin-bottom: 22px;
     font-size: 13px;
     font-weight: 650;
     letter-spacing: .5px;
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, .2),
+        inset 0 1px 0 rgba(255, 255, 255, .25);
+    animation: glassFloat 6s ease-in-out infinite;
+}
+
+@keyframes glassFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
 }
 
 .hero h1 {
@@ -132,10 +314,17 @@ header {
 }
 
 .gradient {
-    background: linear-gradient(90deg, #70aaff, #a4caff);
+    background: linear-gradient(90deg, #70aaff, #a4caff, #70aaff);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    animation: gradientShift 7s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
 }
 
 .hero p {
@@ -179,24 +368,72 @@ header {
     gap: 20px;
 }
 
+/* Liquid glass karty */
 .product-card,
 .choice-card {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     padding: 26px;
     min-height: 260px;
-    background: var(--panel);
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, .09) 0%,
+        var(--panel) 38%,
+        rgba(14, 24, 42, .72) 100%
+    );
     border: 1px solid var(--border);
     border-radius: 22px;
-    backdrop-filter: blur(15px);
-    transition: transform .2s, background .2s, border-color .2s;
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    box-shadow:
+        0 16px 36px rgba(0, 0, 0, .32),
+        inset 0 1px 0 var(--glass-shine),
+        inset 0 -1px 0 rgba(255, 255, 255, .05);
+    transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        background 240ms ease,
+        border-color 240ms ease,
+        box-shadow 260ms ease,
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card::before,
+.choice-card::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20%;
+    background: radial-gradient(
+        circle at var(--gx, 50%) var(--gy, 20%),
+        rgba(131, 180, 255, .18),
+        transparent 52%
+    );
+    opacity: 0;
+    transition: opacity 260ms ease;
+    pointer-events: none;
+}
+
+.product-card:hover::before,
+.choice-card:hover::before {
+    opacity: 1;
 }
 
 .product-card:hover,
 .choice-card:hover {
-    transform: translateY(-5px);
-    background: var(--panel-hover);
-    border-color: rgba(87, 152, 255, .45);
+    transform: translateY(-6px) scale(1.015);
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, .13) 0%,
+        var(--panel-hover) 42%,
+        rgba(20, 35, 60, .82) 100%
+    );
+    border-color: rgba(131, 180, 255, .48);
+    box-shadow:
+        0 24px 48px rgba(0, 0, 0, .42),
+        0 0 28px rgba(87, 152, 255, .16),
+        inset 0 1px 0 rgba(255, 255, 255, .42);
 }
 
 .product-icon {
@@ -204,11 +441,24 @@ header {
     height: 54px;
     display: grid;
     place-items: center;
-    background: rgba(87, 152, 255, .13);
-    border: 1px solid var(--border);
+    background: linear-gradient(145deg, rgba(255, 255, 255, .14), rgba(87, 152, 255, .14));
+    border: 1px solid rgba(131, 180, 255, .28);
     border-radius: 15px;
     font-size: 25px;
     margin-bottom: 20px;
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, .2),
+        inset 0 1px 0 rgba(255, 255, 255, .3);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.product-card:hover .product-icon,
+.choice-card:hover .product-icon {
+    transform: scale(1.08) rotate(-3deg);
+    box-shadow:
+        0 12px 24px rgba(0, 0, 0, .28),
+        0 0 18px rgba(87, 152, 255, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .45);
 }
 
 .product-card h3,
@@ -232,29 +482,70 @@ header {
     margin-bottom: 8px;
 }
 
+/* Tlačítka se zvětšením a liquid shine efektem */
 .card-action {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     align-self: flex-start;
     margin-top: auto;
-    padding: 10px 17px;
-    border-radius: 11px;
-    background: var(--blue);
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #74adff 0%, var(--blue) 100%);
     color: #06101f;
     font-size: 14px;
     font-weight: 750;
-    transition: .2s;
+    border: 1px solid rgba(255, 255, 255, .32);
+    box-shadow:
+        0 8px 20px rgba(87, 152, 255, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .55);
+    transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        background 200ms ease,
+        box-shadow 220ms ease,
+        border-color 200ms ease;
+    will-change: transform;
+}
+
+.card-action::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 18%,
+        rgba(255, 255, 255, .45) 50%,
+        transparent 82%
+    );
+    transform: translateX(-140%);
+    transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
 }
 
 .card-action:hover {
-    background: var(--blue-light);
-    transform: translateY(-1px);
+    background: linear-gradient(180deg, #9ac4ff 0%, var(--blue-light) 100%);
+    border-color: rgba(255, 255, 255, .6);
+    transform: scale(1.08) translateY(-2px);
+    box-shadow:
+        0 14px 28px rgba(87, 152, 255, .42),
+        0 0 22px rgba(131, 180, 255, .35),
+        inset 0 1px 0 rgba(255, 255, 255, .75);
+}
+
+.card-action:hover::after {
+    transform: translateX(140%);
+}
+
+.card-action:active {
+    transform: scale(0.97);
 }
 
 .card-action.disabled {
-    opacity: .5;
+    opacity: .55;
     pointer-events: none;
+    box-shadow: none;
 }
 
 .choice-card {
@@ -273,10 +564,112 @@ header {
 
 footer {
     border-top: 1px solid var(--border);
+    background: rgba(8, 13, 24, .52);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     padding: 28px 0;
     color: var(--muted);
     font-size: 13px;
     text-align: center;
+}
+
+footer a {
+    display: inline-block;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+}
+
+footer a:hover {
+    color: var(--text);
+    transform: scale(1.06);
+}
+
+/* Vlastní moderní kurzor */
+@media (hover: hover) and (pointer: fine) {
+    body.vx-custom-cursor,
+    body.vx-custom-cursor * {
+        cursor: none !important;
+    }
+}
+
+.vx-cursor-ring,
+.vx-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition:
+        opacity 180ms ease,
+        width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        background 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vx-cursor-ring {
+    width: 34px;
+    height: 34px;
+    background: rgba(255, 255, 255, .04);
+    backdrop-filter: blur(6px) saturate(150%);
+    -webkit-backdrop-filter: blur(6px) saturate(150%);
+    border: 1.5px solid rgba(164, 202, 255, .65);
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+.vx-cursor-dot {
+    width: 7px;
+    height: 7px;
+    background: #dff0ff;
+    box-shadow: 0 0 12px rgba(131, 180, 255, .95);
+}
+
+.vx-cursor-ring.is-hover {
+    width: 54px;
+    height: 54px;
+    background: rgba(87, 152, 255, .16);
+    border-color: rgba(255, 255, 255, .9);
+    box-shadow:
+        0 8px 24px rgba(87, 152, 255, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+
+.vx-cursor-dot.is-hover {
+    transform: translate(-50%, -50%) scale(1.35);
+    background: #ffffff;
+}
+
+.vx-cursor-ring.is-pressed {
+    transform: translate(-50%, -50%) scale(0.84);
+}
+
+.vx-cursor-dot.is-pressed {
+    transform: translate(-50%, -50%) scale(0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eyebrow,
+    .gradient,
+    .vx-cursor-ring,
+    .vx-cursor-dot,
+    .vx-page-veil,
+    .vx-reveal,
+    main {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .vx-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
 }
 
 @media (max-width: 700px) {
@@ -300,6 +693,10 @@ footer {
         padding: 75px 0 55px;
     }
 
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+}
     .hero h1 {
         letter-spacing: -1.5px;
     }
